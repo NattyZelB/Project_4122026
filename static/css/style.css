@@ -54,90 +54,160 @@ img {
 
 /** Navigation **/
 #navigation {
-  background: url(../images/bg-menu-left-curve.gif) no-repeat left bottom;
-  height: 47px;
-  padding: 13px 0 0 4px;
+  height: 46px;
+  padding: 0;
   position: absolute;
-  bottom: -20px;
+  bottom: -23px;
   left: 0;
+  width: 684px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
 }
+
 #navigation ul {
-  background: url(../images/bg-menu.gif) repeat-x;
-  display: inline-block;
-  height: 40px;
-  width: 688px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
   list-style: none;
   margin: 0;
-  padding: 4px 0 3px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  background: none;
 }
+
 #navigation li {
-  float: left;
-  font-size: 16px;
-  line-height: 40px;
-  margin: 0 5px;
-  text-align: center;
+  float: none;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
 }
+
 #navigation li.first {
   margin-left: 0;
 }
+
 #navigation li.selected {
   background-color: #b7c2c8;
 }
+
+#navigation li:hover {
+  background-color: #c8232c;
+}
+
 #navigation a {
+  display: flex;
+  align-items: center;
+  height: 100%;
   color: #092f44;
   font-weight: bold;
-  padding: 0 10px;
+  padding: 0 7px;
   text-decoration: none;
-  text-shadow: 1px 1px 0 #eaeaea;
+  text-shadow: 1px 1px 0 #f8fafc;
+  white-space: nowrap;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
-#navigation a:hover {
-  color: #0a2d43;
+
+#navigation a:hover,
+#navigation a:focus-visible {
+  color: #ffffff;
+  background-color: #c8232c;
+  text-shadow: none;
+}
+
+#navigation li.selected a {
+  color: #092f44;
+}
+
+#navigation li.selected:hover a,
+#navigation li.selected a:hover {
+  color: #ffffff;
 }
 
 /** Searchbar **/
 #search {
-  background: url(../images/bg-search.gif) no-repeat right bottom;
-  height: 47px;
-  width: 268px;
-  padding: 13px 0 0;
+  height: 46px;
+  width: 264px;
+  padding: 0 8px;
   position: absolute;
-  bottom: -20px;
+  bottom: -23px;
   right: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
 }
+
 #search form {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
   margin: 0;
-  padding: 5px 4px 4px;
+  padding: 0 6px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-sizing: border-box;
 }
+
 #search input {
-  float: left;
-  line-height: 38px;
+  float: none;
+  line-height: 1.2;
 }
+
 #search .txtfield {
-  color: #6e6e6e;
-  font-size: 15px;
+  color: #334155;
+  font-size: 13.5px;
   font-style: italic;
-  height: 38px;
-  width: 234px;
+  height: 32px;
+  flex: 1;
+  min-width: 0;
+  width: auto;
   border: 0;
   margin: 0;
-  padding: 0;
+  padding: 0 6px;
+  background: transparent;
 }
+
+#search .txtfield:focus {
+  outline: none;
+}
+
 #search .button {
-  background: url(../images/spotlight.gif) no-repeat right center;
+  background: url(../images/spotlight.gif) no-repeat center center;
   border: 0;
   cursor: pointer;
-  height: 38px;
-  width: 20px;
+  height: 24px;
+  width: 24px;
+  flex: 0 0 24px;
   margin: 0;
   padding: 0;
 }
+
 
 /*------------------------------ SHARED SPLIT BOX (About / Services / Solutions) ------------------------------*/
 #adbox.split-box,
 #adbox.about-split,
 #adbox.services-clean,
-#adbox.solutions-clean {
+#adbox.solutions-clean,
+#adbox.support-clean,
+#adbox.projects-clean{
   display: flex;
   align-items: stretch;
   max-width: 960px;
@@ -218,6 +288,102 @@ img {
     width: 100%;
     height: 220px;
     min-height: 0;
+  }
+}
+/*------------------------------ Home Page-----------------------------------*/
+#adbox {
+  display: flex;
+  align-items: stretch;        /* ให้คอลัมน์ซ้ายและขวาสูงเท่ากัน */
+  max-width: 960px;           /* ขยายความกว้างรองรับ 2 คอลัมน์ */
+  margin: 24px auto;
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;           /* ตัดมุมรูปภาพให้โค้งตามกรอบ #adbox */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+  line-height: 1.65;
+  box-sizing: border-box;
+}
+
+/* ฝั่งซ้าย: รูปภาพ */
+.adbox-media {
+  flex: 0 0 38%;              /* กว้างประมาณ 38% ของกล่อง */
+  min-height: 280px;
+  background-color: #0f172a;
+}
+
+.adbox-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* เต็มกรอบสวยโดยรูปไม่ยืดเบี้ยว */
+  display: block;
+}
+
+/* ฝั่งขวา: ตัวหนังสือ */
+.adbox-content {
+  flex: 1;                    /* กินพื้นที่ที่เหลือทั้งหมดทางขวา */
+  padding: 28px 32px;
+  box-sizing: border-box;
+}
+
+#adbox h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+#adbox h4 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c2410c;
+}
+
+#adbox p {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+#adbox .adbox-highlights {
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border-left: 4px solid #c2410c;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+#adbox .adbox-tagline {
+  margin-top: 18px;
+  margin-bottom: 0;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* บนหน้าจอมือถือ ให้ซ้อนกัน: รูปอยู่บน ตัวหนังสืออยู่ล่าง */
+@media (max-width: 768px) {
+  #adbox {
+    flex-direction: column;
+    margin: 12px;
+  }
+
+  .adbox-media {
+    flex: none;
+    width: 100%;
+    height: 220px;
+  }
+
+  .adbox-content {
+    padding: 20px 18px;
+  }
+
+  #adbox h2 {
+    font-size: 22px;
   }
 }
 
@@ -362,6 +528,418 @@ img {
     font-size: 24px;
   }
 }
+/*------------------------------ Support Page---------------------------------*/
+
+#adbox.support-clean .support-right-section {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 28px 32px !important;
+}
+
+#adbox.support-clean .support-box,
+#adbox.support-clean .support-note-box {
+  margin: 18px 0 0 !important;
+  padding: 14px 18px !important;
+  background-color: #f8fafc !important;
+  border-left: 4px solid #475569 !important;
+  border-radius: 0 6px 6px 0 !important;
+}
+
+#adbox.support-clean .support-box.is-primary {
+  border-left-color: #c8232c !important;
+}
+
+#adbox.support-clean .support-box h4,
+#adbox.support-clean .support-note-box h4 {
+  margin: 0 0 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #0f172a !important;
+}
+
+#adbox.support-clean .support-box.is-primary h4 {
+  color: #c8232c !important;
+}
+
+#adbox.support-clean .support-box p,
+#adbox.support-clean .support-note-box p {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+
+#adbox.support-clean .support-pills {
+  list-style: none !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+#adbox.support-clean .support-pills li {
+  padding: 6px 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 820px) {
+  #adbox.support-clean .support-right-section {
+    padding: 22px 18px !important;
+  }
+
+  #adbox.support-clean h3 {
+    font-size: 24px !important;
+  }
+}
+/*------------------------------ Projects Page -------------------------------*/
+/* =========================================================
+   PROJECTS PAGE ONLY: สไตล์เฉพาะฝั่งขวาของหน้า Projects
+   ========================================================= */
+#adbox.projects-clean .projects-right-section {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding: 28px 32px !important;
+}
+
+#adbox.projects-clean .projects-lead {
+  color: #0f172a !important;
+  font-size: 15.5px !important;
+}
+
+#adbox.projects-clean .projects-box,
+#adbox.projects-clean .projects-note-box {
+  margin: 18px 0 0 !important;
+  padding: 14px 18px !important;
+  background-color: #f8fafc !important;
+  border-left: 4px solid #475569 !important;
+  border-radius: 0 6px 6px 0 !important;
+}
+
+#adbox.projects-clean .projects-box.is-primary {
+  border-left-color: #c8232c !important;
+}
+
+#adbox.projects-clean .projects-box h4,
+#adbox.projects-clean .projects-note-box h4 {
+  margin: 0 0 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #0f172a !important;
+}
+
+#adbox.projects-clean .projects-box.is-primary h4 {
+  color: #c8232c !important;
+}
+
+#adbox.projects-clean .projects-box p,
+#adbox.projects-clean .projects-note-box p {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+
+#adbox.projects-clean .project-pills {
+  list-style: none !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+#adbox.projects-clean .project-pills li {
+  padding: 6px 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 820px) {
+  #adbox.projects-clean .projects-right-section {
+    padding: 22px 18px !important;
+  }
+
+  #adbox.projects-clean h3 {
+    font-size: 24px !important;
+  }
+}
+/*------------------------------ Contract Us Page ----------------------------*/
+#contents .background.contact-page {
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background color: #0f172a; !important;
+  box-sizing: border-box !important;
+}
+
+#adbox.contact-clean {
+  display: block !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  margin: 24px auto !important;
+  padding: 0 !important;
+  background-color: #0f172a !important; /* พื้นหลังสีน้ำเงินเข้มแบบด้านบน */
+  border-top: 4px solid #c8232c !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  color: #e2e8f0 !important;
+  line-height: 1.65 !important;
+  box-sizing: border-box !important;
+}
+
+#adbox.contact-clean *,
+#adbox.contact-clean *::before,
+#adbox.contact-clean *::after {
+  box-sizing: border-box !important;
+}
+
+#adbox.contact-clean .contact-inner {
+  padding: 28px 32px !important;
+}
+
+/* ส่วนหัว */
+#adbox.contact-clean .contact-header {
+  margin-bottom: 22px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+#adbox.contact-clean .contact-badge {
+  display: inline-block !important;
+  padding: 5px 12px !important;
+  margin-bottom: 8px !important;
+  background-color: #c8232c !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  border-radius: 4px !important;
+}
+
+#adbox.contact-clean .contact-header h3 {
+  margin: 0 0 8px !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+#adbox.contact-clean .contact-header .contact-lead {
+  margin: 0 0 8px !important;
+  font-size: 15.5px !important;
+  color: #f8fafc !important;
+}
+
+#adbox.contact-clean .contact-header p {
+  margin: 0 !important;
+  font-size: 15px !important;
+  color: #cbd5e1 !important;
+}
+
+/* 2 คอลัมน์: รายละเอียดบริษัทซ้าย + ฟอร์มขวา */
+#adbox.contact-clean .contact-grid {
+  display: grid !important;
+  grid-template-columns: 0.9fr 1.35fr !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+/* ฝั่งซ้าย: Company Details (โทนน้ำเงินเข้มตัดขอบแดง) */
+#adbox.contact-clean .contact-details-panel {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-left: 4px solid #c8232c !important;
+  border-radius: 8px !important;
+  padding: 20px 22px !important;
+}
+
+#adbox.contact-clean .contact-details-panel h4,
+#adbox.contact-clean .contact-form-panel h4 {
+  margin: 0 0 14px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #ffffff !important;
+}
+
+#adbox.contact-clean .company-info-list {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#adbox.contact-clean .company-info-list .info-row {
+  padding: 9px 0 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+#adbox.contact-clean .company-info-list .info-row:first-child {
+  padding-top: 0 !important;
+}
+
+#adbox.contact-clean .company-info-list .info-row:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+#adbox.contact-clean .company-info-list dt {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #94a3b8 !important;
+  margin-bottom: 2px !important;
+}
+
+#adbox.contact-clean .company-info-list dd {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  word-break: break-word !important;
+}
+
+#adbox.contact-clean .company-info-list a {
+  color: #f8fafc !important;
+  text-decoration: none !important;
+}
+
+#adbox.contact-clean .company-info-list a:hover {
+  color: #f87171 !important;
+  text-decoration: underline !important;
+}
+
+/* ฝั่งขวา: Contact Form (โทนน้ำเงินเข้ม) */
+#adbox.contact-clean .contact-form-panel {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  padding: 20px 22px !important;
+}
+
+#adbox.contact-clean .industrial-contact-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+#adbox.contact-clean .form-row-two {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+#adbox.contact-clean .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#adbox.contact-clean .form-group label {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #f1f5f9 !important;
+  margin-bottom: 6px !important;
+}
+
+#adbox.contact-clean .form-group label span {
+  color: #f87171 !important;
+}
+
+#adbox.contact-clean .form-group input,
+#adbox.contact-clean .form-group textarea {
+  width: 100% !important;
+  padding: 10px 13px !important;
+  font-family: inherit !important;
+  font-size: 14.5px !important;
+  color: #ffffff !important;
+  background-color: #0f172a !important;
+  border: 1px solid #475569 !important;
+  border-radius: 6px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#adbox.contact-clean .form-group input::placeholder,
+#adbox.contact-clean .form-group textarea::placeholder {
+  color: #64748b !important;
+}
+
+#adbox.contact-clean .form-group input:focus,
+#adbox.contact-clean .form-group textarea:focus {
+  outline: none !important;
+  border-color: #c8232c !important;
+  box-shadow: 0 0 0 3px rgba(200, 35, 44, 0.25) !important;
+}
+
+#adbox.contact-clean .form-group textarea {
+  resize: vertical !important;
+  min-height: 115px !important;
+}
+
+#adbox.contact-clean .form-actions {
+  margin-top: 4px !important;
+}
+
+#adbox.contact-clean .contact-submit-btn {
+  padding: 12px 24px !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background-color: #c8232c !important;
+  border: none !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+}
+
+#adbox.contact-clean .contact-submit-btn:hover {
+  background-color: #a61b22 !important;
+}
+
+/* ชิดขอบคอนเทนเนอร์หลักบนจอเล็ก/มือถือ */
+@media (max-width: 820px) {
+  #contents .background.contact-page,
+  #adbox.contact-clean {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #adbox.contact-clean .contact-inner {
+    padding: 20px 16px !important;
+  }
+
+  #adbox.contact-clean .contact-header h3 {
+    font-size: 24px !important;
+  }
+
+  #adbox.contact-clean .contact-grid,
+  #adbox.contact-clean .form-row-two {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  #adbox.contact-clean .contact-submit-btn {
+    width: 100% !important;
+  }
+}
+
 
 /*------------------------------ Footer & Brief ------------------------------*/
 .site-brief-section {
