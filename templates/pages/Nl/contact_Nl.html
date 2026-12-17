@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'base_Nl.html' %}
+{% block content %}
+
+{% load static %}
+{% include 'includes/topbar_Nl.html' %}
+  <body>
+    <div id="contents">
+  <div class="background contact-page">
+    <div id="adbox" class="contact-clean">
+      <div class="contact-inner">
+        <header class="contact-header">
+          <span class="contact-badge">Neem contact op</span>
+          <h3>Contact</h3>
+          <p class="contact-lead">
+            <strong>Laten we uw industriële vereisten bespreken</strong>
+          </p>
+          <p>
+            Bent u op zoek naar laser precisie-uitlijning of professionele mechanische onderhoudsdiensten?
+            <strong>FAST SOLUTION S&amp;M</strong> staat klaar om uw technische vereisten en de omvang van uw project te bespreken.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <aside class="contact-details-panel" aria-label="Bedrijfsgegevens">
+            <h4>Bedrijfsgegevens</h4>
+
+            <dl class="company-info-list">
+              <div class="info-row">
+                <dt>Bedrijf</dt>
+                <dd>FAST SOLUTION S&amp;M</dd>
+              </div>
+              <div class="info-row">
+                <dt>Locatie</dt>
+                <dd>Aalst, België</dd>
+              </div>
+              <div class="info-row">
+                <dt>Adres</dt>
+                <dd>Hyacinthenstraat 35, 9300 Aalst, België</dd>
+              </div>
+              <div class="info-row">
+                <dt>Ondernemingsnummer</dt>
+                <dd>1009.393.777</dd>
+              </div>
+              <div class="info-row">
+                <dt>Telefoon</dt>
+                <dd><a href="tel:+32491637336">+32 491 63 73 36</a></dd>
+              </div>
+              <div class="info-row">
+                <dt>E-mail</dt>
+                <dd><a href="mailto:FSSM.ALIGNMENT@GMAIL.COM">FSSM.ALIGNMENT@GMAIL.COM</a></dd>
+              </div>
+            </dl>
+          </aside>
+
+          <section class="contact-form-panel" aria-label="Contactformulier">
+            <h4>Contactformulier</h4>
+
+            <form class="industrial-contact-form" action="#" method="post">
+              <div class="form-row-two">
+                <div class="form-group">
+                  <label for="full-name">Volledige naam <span>*</span></label>
+                  <input id="full-name" name="full_name" type="text" placeholder="Uw volledige naam" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="company-name">Bedrijfsnaam</label>
+                  <input id="company-name" name="company_name" type="text" placeholder="Naam van uw bedrijf">
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="form-group">
+                  <label for="email-address">E-mailadres <span>*</span></label>
+                  <input id="email-address" name="email" type="email" placeholder="naam@bedrijf.be" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone-number">Telefoonnummer</label>
+                  <input id="phone-number" name="phone" type="tel" placeholder="+32 ...">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Onderwerp <span>*</span></label>
+                <input id="subject" name="subject" type="text" placeholder="Bijv. Laser precisie-uitlijning / Mechanisch onderhoud" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Bericht <span>*</span></label>
+                <textarea id="message" name="message" rows="5" placeholder="Beschrijf uw apparatuur, technische vereisten of projectomvang..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="contact-submit-btn">Aanvraag verzenden</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </body>
+</html>
+{% endblock %}

@@ -1,0 +1,53 @@
+<html>
+{% extends 'base_En.html' %}
+{% block content %}
+
+{% load static %}
+{% include 'includes/topbar_En.html' %}
+
+<body>
+
+	<div id="adbox" class="about-split">
+  <!-- ฝั่งซ้าย: กรอบรูปภาพ -->
+  <div class="adbox-media">
+    <img src="about-machine.jpg" alt="FAST SOLUTION S&amp;M Industrial Alignment">
+  </div>
+
+  <!-- ฝั่งขวา: Section เนื้อหา About Us, Mission และ Values -->
+  <section class="about-right-section" aria-label="About FAST SOLUTION S&amp;M">
+    <span class="section-label">Company Profile</span>
+    <h3>About Us</h3>
+
+    <p>
+      <strong>FAST SOLUTION S&amp;M</strong> is an independent industrial mechanical services company based in Belgium.
+    </p>
+    <p>
+      With 6 years of experience in industrial environments, Sergiu provides specialized support to industrial companies, with a strong focus on precision laser alignment and mechanical maintenance.
+    </p>
+    <p>
+      The company combines practical technical expertise with professional equipment to deliver accurate and reliable solutions adapted to each client's requirements.
+    </p>
+
+    <div class="mission-box">
+      <h4>Our Mission</h4>
+      <p>
+        To provide professional industrial services focused on precision, reliability and quality.
+      </p>
+    </div>
+
+    <div class="values-box">
+      <h4>Our Values</h4>
+      <ul class="values-list">
+        <li>Precision</li>
+        <li>Professionalism</li>
+        <li>Reliability</li>
+        <li>Technical Expertise</li>
+        <li>Commitment to Quality</li>
+        <li>Safety</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</body>
+</html>
+{% endblock %}

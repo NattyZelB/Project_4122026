@@ -1,0 +1,24 @@
+<html>
+{%load static %}
+<!DOCTYPE html>
+
+		<div id="navigation">
+
+			<ul>
+
+				<li class="first selected"><a href="{% url 'home_En'%}">Home</a></li>
+				<li><a href="{% url 'about_En'%}">About Us</a></li>
+				<li><a href="{% url 'services_En'%}">Services</a></li>
+				<li><a href="{% url 'solutions_En'%}">Solutions</a></li>
+				<li><a href="{% url 'support_En'%}">Support</a></li>
+				<li><a href="{% url 'projects_En' %}">Projects</a></li>
+				<li><a href="{% url 'contact_En' %}">Contact Us</a></li>
+			</ul>
+		</div>
+		<div id="search">
+			<form action="" method="">
+				<input type="text" value="Search" class="txtfield" onblur="javascript:if(this.value==''){this.value=this.defaultValue;}" onfocus="javascript:if(this.value==this.defaultValue){this.value='';}" />
+				<input type="submit" value="" class="button" />
+			</form>
+		</div>
+</html>
