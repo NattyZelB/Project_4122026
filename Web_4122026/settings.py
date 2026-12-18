@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'pages.apps.PagesConfig',
+    'contact.apps.ContactConfig',
 ]
 
 MIDDLEWARE = [
@@ -76,8 +77,15 @@ WSGI_APPLICATION = 'Web_4122026.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'FastSolutionF&M_db',
+        'USER': 'postgres',
+        'PASSWORD': 'nattanan1111',
+        'HOST': 'localhost',
+        'PORT': '5432',  # พอร์ตมาตรฐานของ PostgreSQL
+        'OPTIONS': {
+            'options': '-c timezone=UTC'
+        },
     }
 }
 
