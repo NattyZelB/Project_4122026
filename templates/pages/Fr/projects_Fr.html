@@ -1,12 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends 'base_Fr.html' %}
 {% block content %}
 
 {% load static %}
 {% include 'includes/topbar_Fr.html' %}
-  <body>
 
-  </body>
-</html>
+  <div id="adbox" class="projects-clean">
+  <!-- ฝั่งซ้าย: กรอบรูปภาพ -->
+  <div class="adbox-media">
+    <img src="{% static 'images/projects-portfolio.jpg' %}" alt="Projets industriels FAST SOLUTION S&amp;M">
+  </div>
+
+  <!-- ฝั่งขวา: เนื้อหา Projects -->
+  <section class="projects-right-section" aria-label="Nos projets">
+    <span class="section-label">Portfolio</span>
+    <h3>Nos projets</h3>
+
+    <p class="projects-lead">
+      <strong>Travail réel. Expérience pratique. Résultats précis.</strong>
+    </p>
+    <p>
+      Découvrez des exemples de travaux mécaniques industriels et d'alignement laser de précision réalisés par <strong>FAST SOLUTION S&amp;M</strong>.
+    </p>
+
+    <div class="projects-box is-primary">
+      <h4>Notre portfolio comprend</h4>
+      <p>
+        Chaque photographie représente des interventions industrielles réelles effectuées par Sergiu, accompagnées de brèves descriptions techniques des missions réalisées.
+      </p>
+      <ul class="project-pills">
+        <li>Mesures d'alignement laser de précision</li>
+        <li>Moteurs électriques et réducteurs</li>
+        <li>Pompes industrielles et composants mécaniques</li>
+        <li>Arbres, accouplements et roulements</li>
+        <li>Convoyeurs industriels, rouleaux et tambours</li>
+        <li>Montage et démontage mécaniques</li>
+      </ul>
+    </div>
+
+    <div class="projects-note-box">
+      <h4>Documentation terrain</h4>
+      <p>
+        Photographies authentiques de réalisations industrielles associées à des notes techniques concises pour chaque application.
+      </p>
+    </div>
+  </section>
+</div>
 {% endblock %}

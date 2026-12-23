@@ -11,55 +11,99 @@ img {
 }
 
 /*------------------------------ HEADER ------------------------------*/
-#header {
+#header.site-header {
   width: 960px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 16px 0 0 !important;
   position: relative;
 }
-.header-top {
-  height: 110px;
+
+.header-shell {
+  width: 100%;
+  border-radius: 24px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+  background: #0b111a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
-/** Logo **/
 .logo-banner-box {
   position: relative;
   width: 100%;
-  height: 84px;
+  height: 290px; /* เพิ่มจาก 165px -> ลองปรับ 260px-330px ได้ตามจอ */
   overflow: hidden;
+  line-height: 0;
 }
+
 .logo-banner-box .banner-logo {
   display: block;
   width: 100%;
   height: 100%;
 }
+
 .logo-banner-box .banner-logo img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
+  object-fit: fill;
+  object-position: center top; /* ขยับให้เห็น FAST SOLUTION S&M และเฟืองชัดขึ้น */
 }
+
 .logo-banner-box .lang-overlay {
   position: absolute;
-  top: 8px;
+  top: 10px;
   right: 12px;
-  z-index: 10;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
 }
+
+.logo-banner-box .lang-overlay a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 2px 3px;
+}
+
+.logo-banner-box .lang-overlay a.is-active {
+  color: #f97316;
+}
+
+.logo-banner-box .lang-overlay span {
+  color: #94a3b8;
+}
+
+/* บังคับให้แถบ Navbar ด้านล่างชิดและรับขอบกับกรอบแบนเนอร์ */
+.header-nav-wrap,
+.header-nav-wrap > nav,
+.header-nav-wrap #navigation,
+.header-nav-wrap .navbar {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
 
 /** Navigation **/
 #navigation {
   height: 46px;
   padding: 0;
-  position: absolute;
-  bottom: -23px;
+  position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+  z-index: 1;
   left: 0;
   width: 684px;
+  max-width: calc(100% - 276px); /* กันชนกับ #search บนจอกลาง/แคบ */
   box-sizing: border-box;
   background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
   border: 1px solid #94a3b8;
@@ -142,8 +186,9 @@ img {
   width: 264px;
   padding: 0 8px;
   position: absolute;
-  bottom: -23px;
+  bottom: 0; /* จัดให้ขอบล่างเสมอกับ #navigation แทนการยื่นลงไป -23px */
   right: 0;
+  z-index: 2;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -199,7 +244,6 @@ img {
   margin: 0;
   padding: 0;
 }
-
 
 /*------------------------------ SHARED SPLIT BOX (About / Services / Solutions) ------------------------------*/
 #adbox.split-box,
@@ -293,15 +337,16 @@ img {
 /*------------------------------ Home Page-----------------------------------*/
 #adbox {
   display: flex;
-  align-items: stretch;        /* ให้คอลัมน์ซ้ายและขวาสูงเท่ากัน */
-  max-width: 960px;           /* ขยายความกว้างรองรับ 2 คอลัมน์ */
+  align-items: stretch;
+  max-width: 960px;
   margin: 24px auto;
   background-color: #ffffff;
+  border-top: 4px solid #c8232c !important;
   border-radius: 10px;
-  overflow: hidden;           /* ตัดมุมรูปภาพให้โค้งตามกรอบ #adbox */
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  font-family: Arial, sans-serif;
-  color: #1f2937;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
   line-height: 1.65;
   box-sizing: border-box;
 }
@@ -939,7 +984,81 @@ img {
     width: 100% !important;
   }
 }
+/*------------------------------ pop up --------------------------------------*/
 
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.modal-box {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-top: 4px solid #c8232c;
+  border-radius: 10px;
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.modal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: #c8232c;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 52px;
+}
+
+.modal-box h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.modal-box p {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.modal-close-btn {
+  padding: 10px 28px;
+  background-color: #c8232c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background-color: #a61b22;
+}
+.contact-error-alert {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  font-size: 14px;
+  font-weight: 600;
+}
 
 /*------------------------------ Footer & Brief ------------------------------*/
 .site-brief-section {

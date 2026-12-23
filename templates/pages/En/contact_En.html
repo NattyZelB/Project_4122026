@@ -60,18 +60,18 @@
           <!-- ฝั่งขวา: Contact Form -->
           <section class="contact-form-panel" aria-label="Contact Form">
             <h4>Contact Form</h4>
-
-            <form class="industrial-contact-form" action="#" method="post">
+            <form class="industrial-contact-form" action="{% url 'inquiry'%}" method="post">
+              {% csrf_token %}
               <div class="form-row-two">
-                <div class="form-group">
-                  <label for="full-name">Full Name <span>*</span></label>
-                  <input id="full-name" name="full_name" type="text" placeholder="Your full name" required>
-                </div>
+                   <div class="form-group">
+                      <label for="full-name">Full Name <span>*</span></label>
+                      <input id="full-name" name="full_name" type="text" placeholder="Your full name" required>
+                  </div>
 
-                <div class="form-group">
-                  <label for="company-name">Company Name</label>
-                  <input id="company-name" name="company_name" type="text" placeholder="Your company name">
-                </div>
+                  <div class="form-group">
+                      <label for="company-name">Company Name</label>
+                      <input id="company-name" name="company_name" type="text" placeholder="Your company name">
+                  </div>
               </div>
 
               <div class="form-row-two">
@@ -88,24 +88,64 @@
 
               <div class="form-group">
                 <label for="subject">Subject <span>*</span></label>
-                <input id="subject" name="subject" type="text" placeholder="e.g. Precision Laser Alignment / Mechanical Maintenance" required>
+                <input id="subject" name="subjects" type="text" placeholder="e.g. Precision Laser Alignment / Mechanical Maintenance" required>
               </div>
 
               <div class="form-group">
                 <label for="message">Message <span>*</span></label>
                 <textarea id="message" name="message" rows="5" placeholder="Describe your equipment, technical requirements, or project scope..." required></textarea>
               </div>
-
               <div class="form-actions">
                 <button type="submit" class="contact-submit-btn">Send Inquiry</button>
               </div>
             </form>
+
           </section>
         </div>
       </div>
     </div>
   </div>
 </div>
+<!-- Pop-up แจ้งเตือนเมื่อส่งสำเร็จ (EN / NL / FR) -->
+{% if messages %}
+  {% for message in messages %}
+    {% if 'contact' in message.tags and 'success' in message.tags %}
+      <div id="inquiry-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+          <div class="modal-icon">✓</div>
+
+          <h3 id="modal-title">
+            {% if lang == 'nl' %}
+              Bedankt!
+            {% elif lang == 'fr' %}
+              Merci !
+            {% else %}
+              Thank You!
+            {% endif %}
+          </h3>
+
+          <p>{{ message }}</p>
+
+          <div class="modal-actions">
+            <a
+              href="{% if lang == 'nl' %}{% url 'home_Nl' %}{% elif lang == 'fr' %}{% url 'home_Fr' %}{% else %}{% url 'home_En' %}{% endif %}"
+              class="modal-home-btn"
+            >
+              {% if lang == 'nl' %}
+                Terug naar home
+              {% elif lang == 'fr' %}
+                Retour à l'accueil
+              {% else %}
+                Back to Home
+              {% endif %}
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
 
 </body>
 </html>
